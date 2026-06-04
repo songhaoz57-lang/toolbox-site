@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>二维码生成器 - 免费在线QR码制作工具 | ToolBox</title>
+    <meta name="description" content="免费在线二维码生成器，支持文本、网址、WiFi、名片生成二维码。高清PNG下载，无需注册，完全免费。">
+    <meta name="keywords" content="二维码生成器,QR码生成,在线二维码,免费二维码,二维码制作,qr code generator">
+    <link rel="canonical" href="https://songhaoz57-lang.github.io/toolbox-site/tools/qr-code-generator.html">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <style>
+        .tool-hero { text-align: center; padding: 40px 0 20px; }
+        .tool-hero h1 { font-size: 2rem; }
+        .tool-hero p { color: var(--text-secondary); max-width: 600px; margin: 12px auto; }
+        .qr-main { display: flex; gap: 32px; align-items: flex-start; margin: 24px 0; }
+        .qr-left { flex: 1; }
+        .qr-right { flex-shrink: 0; text-align: center; }
+        .qr-result { width: 250px; height: 250px; border: 2px dashed var(--border); border-radius: 16px; display: flex; align-items: center; justify-content: center; background: #fff; }
+        .qr-result canvas, .qr-result img { border-radius: 12px; }
+        .faq { margin: 48px 0; }
+        .faq h3 { margin-bottom: 16px; }
+        .faq-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 10px; }
+        .faq-item h4 { color: var(--accent); margin-bottom: 6px; font-size: 0.95rem; }
+        .faq-item p { color: var(--text-secondary); font-size: 0.85rem; }
+        @media (max-width: 768px) { .qr-main { flex-direction: column; align-items: center; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo"><a href="../index.html" style="color:inherit;text-decoration:none">🧰 ToolBox</a></h1>
+            <p class="tagline">免费在线工具集合</p>
+        </div>
+    </header>
+
+    <main class="main container">
+        <div class="tool-hero">
+            <h1>📱 二维码生成器</h1>
+            <p>免费在线二维码制作工具。输入文字或链接，即时生成高清二维码，支持PNG下载。</p>
+        </div>
+
+        <div class="qr-main">
+            <div class="qr-left">
+                <div class="tool-actions">
+                    <button class="btn" onclick="generateQR()">🎨 生成二维码</button>
+                    <button class="btn btn-outline" onclick="downloadQR()">💾 下载PNG</button>
+                </div>
+                <label>输入内容：</label>
+                <textarea id="qrcode-input" class="tool-textarea" placeholder="输入网址、文本或任意内容..." style="height:150px"></textarea>
+            </div>
+            <div class="qr-right">
+                <div class="qr-result" id="qrcode-container">
+                    <span style="color:#94a3b8;font-size:0.85rem">二维码预览</span>
+                </div>
+                <p style="color:var(--text-secondary);font-size:0.8rem;margin-top:8px">支持网址、文本、WiFi信息等</p>
+            </div>
+        </div>
+
+        <div class="faq">
+            <h3>❓ 常见问题</h3>
+            <div class="faq-item">
+                <h4>生成的二维码会过期吗？</h4>
+                <p>不会。二维码本身只是编码了文字/链接，只要内容有效，二维码就永远有效。</p>
+            </div>
+            <div class="faq-item">
+                <h4>二维码可以包含多少信息？</h4>
+                <p>最大可包含4296个字母数字或2953个字节。对于网址和文本来说完全够用。</p>
+            </div>
+            <div class="faq-item">
+                <h4>生成的二维码安全吗？数据会上传吗？</h4>
+                <p>100%安全。二维码在浏览器本地生成，数据不上传任何服务器。</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 ToolBox. All rights reserved. | <a href="../pricing.html">升级Pro</a> | <a href="../index.html">更多工具</a></p>
+        </div>
+    </footer>
+
+    <script>
+        function generateQR() {
+            const input = document.getElementById('qrcode-input').value.trim();
+            const container = document.getElementById('qrcode-container');
+            container.innerHTML = '';
+            if (!input) { container.innerHTML = '<span style="color:#94a3b8;font-size:0.85rem">请输入内容</span>'; return; }
+            QRCode.toCanvas(input, { width: 250, margin: 2 }, (err, canvas) => {
+                if (err) { container.textContent = '生成失败'; return; }
+                container.appendChild(canvas);
+            });
+        }
+        function downloadQR() {
+            const canvas = document.querySelector('#qrcode-container canvas');
+            if (!canvas) { alert('请先生成二维码'); return; }
+            const link = document.createElement('a');
+            link.download = 'qrcode.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+    </script>
+</body>
+</html>
