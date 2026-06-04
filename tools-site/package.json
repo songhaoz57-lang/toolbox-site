@@ -1,0 +1,9 @@
+﻿{
+  "name": "toolbox-site",
+  "version": "1.0.0",
+  "description": "Free online tools collection",
+  "scripts": {
+    "start": "npx serve .",
+    "deploy": "npx vercel --prod"
+  }
+}

@@ -1,0 +1,269 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToolBox - 免费在线工具集合 | JSON格式化、Base64编码、二维码生成</title>
+    <meta name="description" content="免费在线工具集合：JSON格式化、Base64编解码、URL编解码、二维码生成、UUID生成、密码生成、文本处理等实用工具。">
+    <meta name="keywords" content="在线工具,JSON格式化,Base64编码,二维码生成,URL解码,UUID生成,密码生成器">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">🧰 ToolBox</h1>
+            <p class="tagline">免费在线工具集合，提升你的工作效率</p>
+        </div>
+    </header>
+
+    <nav class="tool-nav">
+        <div class="container">
+            <button class="tool-tab active" data-tool="json">JSON 格式化</button>
+            <button class="tool-tab" data-tool="base64">Base64 编解码</button>
+            <button class="tool-tab" data-tool="url">URL 编解码</button>
+            <button class="tool-tab" data-tool="qrcode">二维码生成</button>
+            <button class="tool-tab" data-tool="uuid">UUID 生成器</button>
+            <button class="tool-tab" data-tool="password">密码生成器</button>
+            <button class="tool-tab" data-tool="text">文本处理</button>
+            <button class="tool-tab" data-tool="color">颜色转换</button>
+            <button class="tool-tab" data-tool="hash">哈希生成</button>
+            <button class="tool-tab" data-tool="timestamp">时间戳转换</button>
+            <button class="tool-tab" data-tool="imgbase64">图片转Base64</button>
+        </div>
+    </nav>
+
+    <main class="main container">
+        <!-- JSON Tool -->
+        <section class="tool-panel active" id="tool-json">
+            <h2>📋 JSON 格式化 & 验证</h2>
+            <p>格式化压缩的JSON数据，或验证JSON格式是否正确</p>
+            <div class="tool-actions">
+                <button class="btn" onclick="formatJSON()">✨ 格式化</button>
+                <button class="btn btn-outline" onclick="compressJSON()">📦 压缩</button>
+                <button class="btn btn-outline" onclick="validateJSON()">✅ 验证</button>
+                <button class="btn btn-outline" onclick="copyJSON()">📋 复制</button>
+                <button class="btn btn-outline" onclick="clearJSON()">🗑️ 清空</button>
+            </div>
+            <textarea id="json-input" class="tool-textarea" placeholder='粘贴你的JSON数据...&#10;例如: {"name":"张三","age":25,"city":"北京"}'></textarea>
+            <div id="json-output" class="tool-output"></div>
+        </section>
+
+        <!-- Base64 Tool -->
+        <section class="tool-panel" id="tool-base64">
+            <h2>🔐 Base64 编解码</h2>
+            <p>在线Base64编码和解码工具</p>
+            <div class="tool-actions">
+                <button class="btn" onclick="base64Encode()">🔒 编码</button>
+                <button class="btn btn-outline" onclick="base64Decode()">🔓 解码</button>
+                <button class="btn btn-outline" onclick="copyBase64()">📋 复制结果</button>
+                <button class="btn btn-outline" onclick="swapBase64()">🔄 交换</button>
+            </div>
+            <label>输入：</label>
+            <textarea id="base64-input" class="tool-textarea" placeholder="输入要编码/解码的文本..."></textarea>
+            <label>输出：</label>
+            <textarea id="base64-output" class="tool-textarea" readonly placeholder="结果将显示在这里..."></textarea>
+        </section>
+
+        <!-- URL Tool -->
+        <section class="tool-panel" id="tool-url">
+            <h2>🔗 URL 编解码</h2>
+            <p>在线URL编码（encodeURIComponent）和解码工具</p>
+            <div class="tool-actions">
+                <button class="btn" onclick="urlEncode()">🔒 编码</button>
+                <button class="btn btn-outline" onclick="urlDecode()">🔓 解码</button>
+                <button class="btn btn-outline" onclick="copyURL()">📋 复制结果</button>
+                <button class="btn btn-outline" onclick="swapURL()">🔄 交换</button>
+            </div>
+            <label>输入：</label>
+            <textarea id="url-input" class="tool-textarea" placeholder="输入要编码/解码的URL或文本..."></textarea>
+            <label>输出：</label>
+            <textarea id="url-output" class="tool-textarea" readonly placeholder="结果将显示在这里..."></textarea>
+        </section>
+
+        <!-- QR Code Tool -->
+        <section class="tool-panel" id="tool-qrcode">
+            <h2>📱 二维码生成器</h2>
+            <p>输入文本或链接，即时生成二维码</p>
+            <div class="tool-actions">
+                <button class="btn" onclick="generateQR()">🎨 生成二维码</button>
+                <button class="btn btn-outline" onclick="downloadQR()">💾 下载PNG</button>
+            </div>
+            <div class="qrcode-row">
+                <div class="qrcode-left">
+                    <label>内容：</label>
+                    <textarea id="qrcode-input" class="tool-textarea" placeholder="输入网址或文本...&#10;例如: https://example.com" style="height:120px"></textarea>
+                </div>
+                <div class="qrcode-right">
+                    <div id="qrcode-container" class="qr-placeholder">二维码将显示在这里</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- UUID Tool -->
+        <section class="tool-panel" id="tool-uuid">
+            <h2>🆔 UUID 生成器</h2>
+            <p>快速生成UUID v4随机标识符</p>
+            <div class="tool-actions">
+                <button class="btn" onclick="generateUUID()">🎲 生成一个</button>
+                <button class="btn btn-outline" onclick="generateUUIDs(5)">📋 生成5个</button>
+                <button class="btn btn-outline" onclick="generateUUIDs(10)">📋 生成10个</button>
+                <button class="btn btn-outline" onclick="copyUUIDs()">📋 复制全部</button>
+            </div>
+            <div id="uuid-output" class="uuid-list">点击上方按钮生成UUID...</div>
+        </section>
+
+        <!-- Password Generator -->
+        <section class="tool-panel" id="tool-password">
+            <h2>🔑 密码生成器</h2>
+            <p>生成安全的随机密码</p>
+            <div class="password-options">
+                <label>密码长度：<input type="number" id="pwd-length" value="16" min="4" max="128"></label>
+                <label><input type="checkbox" id="pwd-upper" checked> 包含大写字母</label>
+                <label><input type="checkbox" id="pwd-lower" checked> 包含小写字母</label>
+                <label><input type="checkbox" id="pwd-digits" checked> 包含数字</label>
+                <label><input type="checkbox" id="pwd-symbols" checked> 包含特殊符号</label>
+            </div>
+            <div class="tool-actions">
+                <button class="btn" onclick="generatePassword()">🎲 生成密码</button>
+                <button class="btn btn-outline" onclick="copyPassword()">📋 复制</button>
+            </div>
+            <div id="password-output" class="password-display">点击生成密码...</div>
+            <div id="password-strength" class="strength-bar"></div>
+        </section>
+
+        <!-- Text Processing -->
+        <section class="tool-panel" id="tool-text">
+            <h2>📝 文本处理</h2>
+            <p>大小写转换、去重、排序、统计等</p>
+            <div class="tool-actions">
+                <button class="btn" onclick="textToUpper()">AA 全大写</button>
+                <button class="btn btn-outline" onclick="textToLower()">aa 全小写</button>
+                <button class="btn btn-outline" onclick="textToTitle()">Aa 首字母大写</button>
+                <button class="btn btn-outline" onclick="textToCamel()">🐫 驼峰命名</button>
+                <button class="btn btn-outline" onclick="textRemoveDuplicates()">🧹 去重</button>
+                <button class="btn btn-outline" onclick="textSortLines()">🔤 排序</button>
+                <button class="btn btn-outline" onclick="textReverse()">🔄 反转</button>
+                <button class="btn btn-outline" onclick="textWordCount()">📊 统计</button>
+                <button class="btn btn-outline" onclick="copyText()">📋 复制</button>
+                <button class="btn btn-outline" onclick="clearText()">🗑️ 清空</button>
+            </div>
+            <textarea id="text-input" class="tool-textarea" placeholder="输入要处理的文本..."></textarea>
+            <div id="text-stats" class="text-stats"></div>
+        </section>
+
+        <!-- Color Converter -->
+        <section class="tool-panel" id="tool-color">
+            <h2>🎨 颜色转换</h2>
+            <p>HEX / RGB / HSL 颜色格式互转</p>
+            <div class="tool-actions">
+                <button class="btn" onclick="convertColor()">🔄 转换</button>
+                <button class="btn btn-outline" onclick="copyColor()">📋 复制</button>
+            </div>
+            <label>输入颜色值：</label>
+            <input type="text" id="color-input" class="tool-input" placeholder="#ff6600 或 rgb(255,102,0) 或 hsl(24,100%,50%)">
+            <div id="color-preview" class="color-preview"></div>
+            <div id="color-results" class="color-results">
+                <div><strong>HEX:</strong> <span id="color-hex">-</span></div>
+                <div><strong>RGB:</strong> <span id="color-rgb">-</span></div>
+                <div><strong>HSL:</strong> <span id="color-hsl">-</span></div>
+            </div>
+        </section>
+
+                <!-- Hash Generator -->
+        <section class="tool-panel" id="tool-hash">
+            <h2>🔢 哈希生成器</h2>
+            <p>生成 MD5、SHA-1、SHA-256、SHA-512 哈希值</p>
+            <div class="tool-actions">
+                <button class="btn" onclick="generateHash('SHA-256')">SHA-256</button>
+                <button class="btn btn-outline" onclick="generateHash('MD5')">MD5</button>
+                <button class="btn btn-outline" onclick="generateHash('SHA-1')">SHA-1</button>
+                <button class="btn btn-outline" onclick="generateHash('SHA-512')">SHA-512</button>
+                <button class="btn btn-outline" onclick="copyHash()">📋 复制</button>
+            </div>
+            <textarea id="hash-input" class="tool-textarea" placeholder="输入要哈希的文本..."></textarea>
+            <div id="hash-output" class="hash-results">
+                <div class="hash-row"><span class="hash-label">SHA-256:</span> <code id="hash-sha256">-</code></div>
+                <div class="hash-row"><span class="hash-label">MD5:</span> <code id="hash-md5">-</code></div>
+                <div class="hash-row"><span class="hash-label">SHA-1:</span> <code id="hash-sha1">-</code></div>
+                <div class="hash-row"><span class="hash-label">SHA-512:</span> <code id="hash-sha512">-</code></div>
+            </div>
+        </section>
+
+        <!-- Timestamp Converter -->
+        <section class="tool-panel" id="tool-timestamp">
+            <h2>⏰ 时间戳转换</h2>
+            <p>Unix时间戳与日期时间互转</p>
+            <div class="tool-actions">
+                <button class="btn" onclick="tsNow()">🕐 当前时间戳</button>
+                <button class="btn btn-outline" onclick="tsToDate()">📅 时间戳 → 日期</button>
+                <button class="btn btn-outline" onclick="dateToTs()">🔢 日期 → 时间戳</button>
+                <button class="btn btn-outline" onclick="copyTS()">📋 复制</button>
+            </div>
+            <div class="ts-row">
+                <div>
+                    <label>时间戳（秒/毫秒）：</label>
+                    <input type="text" id="ts-input" class="tool-input" placeholder="例如: 1700000000">
+                </div>
+                <div>
+                    <label>日期时间：</label>
+                    <input type="text" id="ts-date-input" class="tool-input" placeholder="例如: 2024-01-01 00:00:00">
+                </div>
+            </div>
+            <div id="ts-output" class="ts-results">
+                <div><strong>结果:</strong> <span id="ts-result">等待输入...</span></div>
+            </div>
+        </section>
+
+        <!-- Image to Base64 -->
+        <section class="tool-panel" id="tool-imgbase64">
+            <h2>🖼️ 图片转Base64</h2>
+            <p>将图片文件转换为Base64编码字符串</p>
+            <div class="tool-actions">
+                <label class="btn" style="cursor:pointer">
+                    📁 选择图片
+                    <input type="file" id="img-file-input" accept="image/*" style="display:none" onchange="imageToBase64()">
+                </label>
+                <button class="btn btn-outline" onclick="copyImgBase64()">📋 复制Base64</button>
+                <button class="btn btn-outline" onclick="clearImgBase64()">🗑️ 清空</button>
+            </div>
+            <div class="imgbase64-row">
+                <div class="imgbase64-left">
+                    <div id="img-preview" class="img-preview-placeholder">预览</div>
+                    <p id="img-info" class="img-info"></p>
+                </div>
+                <div class="imgbase64-right">
+                    <label>Base64 结果：</label>
+                    <textarea id="imgbase64-output" class="tool-textarea" readonly placeholder="选择图片后自动生成..." style="height:150px;font-size:0.75rem"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ad Placeholder -->
+        <div class="ad-section">
+            <p class="ad-label">广告</p>
+            <div class="ad-placeholder">
+                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            </div>
+        </div>
+
+        <!-- Premium CTA -->
+        <div class="premium-cta">
+            <h3>🚀 升级专业版</h3>
+            <p>解锁更多高级功能：批量处理、API接口、无广告体验</p>
+            <button class="btn btn-premium" onclick="showPremium()">了解详情 - 仅需 $4.99/月</button>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 ToolBox. All rights reserved. | <a href="#">隐私政策</a> | <a href="#">联系我们</a></p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
+
+

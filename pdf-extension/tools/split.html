@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Split - PDF Toolkit</title>
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #1e1e2e;
+            color: #cdd6f4;
+            min-height: 100vh;
+            padding: 40px 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        h1 { color: #cba6f7; margin-bottom: 8px; }
+        p { color: #6c7086; margin-bottom: 24px; }
+        .drop-zone {
+            border: 2px dashed #45475a;
+            border-radius: 16px;
+            padding: 48px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 20px;
+            background: #313244;
+        }
+        .drop-zone:hover { border-color: #cba6f7; background: #363648; }
+        .drop-zone .icon { font-size: 3rem; margin-bottom: 12px; }
+        .options {
+            background: #313244;
+            border: 1px solid #45475a;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .options label { display: block; margin-bottom: 8px; color: #a6adc8; }
+        .options input {
+            width: 100%;
+            padding: 10px;
+            background: #1e1e2e;
+            border: 1px solid #45475a;
+            border-radius: 6px;
+            color: #cdd6f4;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+        .options input:focus { outline: none; border-color: #cba6f7; }
+        .page-range-hint { font-size: 0.75rem; color: #6c7086; }
+        .btn {
+            background: #cba6f7;
+            color: #1e1e2e;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .btn-outline { background: transparent; border: 1px solid #45475a; color: #cdd6f4; }
+        .btn-outline:hover { border-color: #cba6f7; }
+        .actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
+        .status { text-align: center; margin-top: 16px; font-size: 0.85rem; }
+        .status.success { color: #a6e3a1; }
+        .status.error { color: #f38ba8; }
+    </style>
+</head>
+<body>
+    <h1>✂️ PDF Split</h1>
+    <p>Extract specific pages from a PDF. All processing is local and private.</p>
+
+    <div class="drop-zone" id="dropZone">
+        <div class="icon">📄</div>
+        <div>Drop a PDF file here or click to select</div>
+    </div>
+    <input type="file" id="fileInput" accept=".pdf" hidden>
+
+    <div id="fileInfo" style="text-align:center;margin-bottom:12px;display:none"></div>
+
+    <div class="options" id="options">
+        <label>Page range (e.g., 1-3, 5, 7-9):</label>
+        <input type="text" id="pageRange" placeholder="1-3, 5, 7-9">
+        <p class="page-range-hint" id="pageHint">Total pages: -</p>
+        <label>Output mode:</label>
+        <div style="display:flex;gap:10px;margin-bottom:10px">
+            <label style="color:#cdd6f4;cursor:pointer"><input type="radio" name="outputMode" value="single" checked> Single PDF</label>
+            <label style="color:#cdd6f4;cursor:pointer"><input type="radio" name="outputMode" value="separate"> Separate files (ZIP)</label>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="btn btn-outline" onclick="resetTool()">Reset</button>
+        <button class="btn" id="splitBtn" onclick="splitPDF()" disabled>Split PDF</button>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <script src="split.js"></script>
+</body>
+</html>
